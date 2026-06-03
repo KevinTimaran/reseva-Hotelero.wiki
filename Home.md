@@ -1,12 +1,14 @@
 # Sistema de Gestión de Reservas Hoteleras — Wiki del Proyecto
 
-Bienvenido a la wiki oficial del **Sistema de Gestión de Reservas Hoteleras**, una plataforma web desarrollada para apoyar la administración operativa de establecimientos hoteleros mediante la gestión centralizada de clientes, habitaciones, reservas, servicios adicionales, pagos y usuarios del sistema.
+El presente proyecto corresponde al diseño y desarrollo de un **Sistema de Gestión de Reservas Hoteleras**, una solución informática orientada a apoyar la administración y control de los procesos operativos de un establecimiento hotelero. La plataforma permite gestionar clientes, habitaciones, reservas, servicios adicionales, pagos y usuarios del sistema de manera centralizada, contribuyendo a mejorar la organización y eficiencia de las actividades relacionadas con la operación diaria del hotel.
 
-El proyecto surge de la necesidad de optimizar los procesos relacionados con la reserva y ocupación de habitaciones, permitiendo mantener un control eficiente de la disponibilidad, el historial de reservas y los pagos asociados a cada estadía.
+La necesidad de este sistema surge debido a las dificultades que pueden presentarse cuando la gestión de reservas y ocupación de habitaciones se realiza de forma manual o mediante herramientas dispersas. Estas situaciones pueden ocasionar inconsistencias en la información, errores en la disponibilidad de habitaciones, problemas en el registro de pagos y dificultades para realizar el seguimiento de las reservas realizadas por los clientes.
 
-La solución ha sido diseñada siguiendo principios de **Programación Orientada a Objetos**, aplicando una **arquitectura por capas**, principios **SOLID** y buenas prácticas de desarrollo de software, con el objetivo de garantizar un sistema mantenible, escalable y fácil de evolucionar.
+Con el propósito de mitigar estas problemáticas, se propone una solución basada en una arquitectura de software moderna que permita centralizar la información, automatizar procesos y proporcionar herramientas de apoyo para la toma de decisiones operativas. El sistema está dirigido principalmente a administradores y recepcionistas, quienes cuentan con funcionalidades específicas de acuerdo con sus responsabilidades dentro de la organización.
 
-La aplicación utiliza **Spring Boot** como framework principal para el desarrollo del backend, **MongoDB Atlas** como sistema de persistencia de datos y una API REST para la comunicación entre los diferentes componentes del sistema.
+Desde una perspectiva técnica, el proyecto fue desarrollado aplicando principios de **Programación Orientada a Objetos**, principios **SOLID** y una **arquitectura por capas**, favoreciendo la mantenibilidad, escalabilidad y reutilización del software. Para su implementación se emplean tecnologías como **Java**, **Spring Boot**, **MongoDB Atlas**, **Maven** y herramientas complementarias para pruebas y documentación.
+
+La presente wiki reúne la documentación funcional, arquitectónica y técnica del proyecto, permitiendo comprender las decisiones de análisis, diseño e implementación adoptadas durante su desarrollo.
 
 ---
 
@@ -14,35 +16,60 @@ La aplicación utiliza **Spring Boot** como framework principal para el desarrol
 
 | Página | Descripción |
 |----------|----------|
-| Historias de Usuario | Las 15 HU con criterios de aceptación y prioridad |
-| Requerimientos Funcionales | Los 15 RF del sistema |
-| Requerimientos No Funcionales | Los 15 RNF organizados por atributos de calidad |
-| Diagramas UML | Diagramas de Casos de Uso, Clases, Componentes, Despliegue y Vista de Desarrollo |
-| Arquitectura del Sistema | Arquitectura por capas y organización del proyecto |
-| Base de Datos | Modelo de datos y colecciones MongoDB |
-| API REST | Endpoints y documentación técnica del backend |
+| Historias de Usuario | Las 15 historias de usuario con sus criterios de aceptación. |
+| Requerimientos Funcionales | Los requerimientos funcionales definidos para el sistema. |
+| Requerimientos No Funcionales | Los atributos de calidad y restricciones del sistema. |
+| Vista Funcional | Descripción de los módulos funcionales y su relación con los requerimientos. |
+| Diagramas UML | Diagramas de Casos de Uso, Clases, Componentes, Despliegue y Vista de Desarrollo. |
+| Arquitectura del Sistema | Arquitectura por capas y organización del backend. |
+| Base de Datos | Modelo de datos y estructura de colecciones MongoDB. |
+| API REST | Endpoints implementados y estructura de intercambio de datos. |
+
+---
+
+## Objetivos del Sistema
+
+### Objetivo General
+
+Desarrollar un sistema de gestión de reservas hoteleras que permita administrar de manera eficiente los procesos relacionados con clientes, habitaciones, reservas, servicios adicionales, pagos y usuarios del sistema.
+
+### Objetivos Específicos
+
+- Centralizar la información relacionada con la operación hotelera.
+- Facilitar el registro y consulta de clientes.
+- Gestionar el inventario y disponibilidad de habitaciones.
+- Automatizar la creación y administración de reservas.
+- Registrar y controlar los pagos asociados a las reservas.
+- Mejorar la trazabilidad y seguimiento de las operaciones realizadas.
+- Proporcionar una plataforma organizada y fácil de mantener.
 
 ---
 
 ## Funcionalidades Principales
 
+El sistema incorpora las siguientes funcionalidades:
+
 - Gestión de usuarios del sistema.
-- Inicio de sesión de administradores y recepcionistas.
-- Registro y administración de clientes.
-- Registro y administración de habitaciones.
+- Inicio de sesión y control de acceso.
+- Registro y actualización de clientes.
+- Gestión de habitaciones.
 - Consulta de disponibilidad de habitaciones.
-- Creación y gestión de reservas.
-- Actualización y cancelación de reservas.
-- Gestión de servicios adicionales.
+- Creación de reservas.
+- Validación de disponibilidad para reservas.
+- Actualización de estados de reserva.
+- Cancelación de reservas.
+- Asociación de servicios adicionales.
+- Cálculo automático del valor total de la reserva.
 - Registro de pagos.
-- Consulta de historial de reservas.
+- Consulta del historial de reservas.
 - Consulta de reservas activas.
+- Administración general de la información del hotel.
 
 ---
 
 ## Arquitectura General
 
-El sistema está construido siguiendo una arquitectura por capas que separa claramente las responsabilidades de cada componente, permitiendo desacoplar la lógica de presentación, la lógica de negocio y el acceso a datos.
+La solución fue diseñada siguiendo una arquitectura por capas, permitiendo separar las responsabilidades de cada componente del sistema y favoreciendo la mantenibilidad del software.
 
 ```text
 Controller
@@ -56,23 +83,69 @@ Repository
 MongoDB Atlas
 ```
 
-Esta organización facilita el mantenimiento del sistema, mejora la reutilización de código y favorece la escalabilidad de la aplicación.
+### Descripción de Capas
+
+| Capa | Responsabilidad |
+|--------|--------|
+| Controller | Gestiona las solicitudes HTTP y expone los endpoints de la API REST. |
+| DTO | Transporta información entre las diferentes capas del sistema. |
+| Service | Implementa la lógica de negocio y las reglas funcionales. |
+| Repository | Gestiona el acceso y persistencia de datos. |
+| MongoDB Atlas | Almacena la información del sistema de forma permanente. |
 
 ---
 
-# Actores
+## Actores del Sistema
 
-Los actores representan las personas, sistemas o componentes que interactúan con el Sistema de Gestión de Reservas Hoteleras. Su identificación permite comprender quién utiliza el sistema, cuáles son sus responsabilidades y cómo participan dentro de los diferentes procesos funcionales implementados.
+Los actores representan las personas, sistemas o componentes que interactúan directa o indirectamente con la solución.
 
-| **Módulo funcional** | **Propósito** | **Funcionalidades principales** | **Entradas principales** | **Salidas principales** | **Requisitos asociados** |
-| --- | --- | --- | --- | --- | --- |
-| **Gestión de autenticación** | Controlar el acceso seguro de los usuarios al sistema. | Inicio de sesión, validación de credenciales, control de acceso según rol y verificación de usuarios activos. | Correo electrónico, contraseña y rol del usuario. | Acceso permitido, acceso denegado, mensaje de error o redirección al sistema. | RF-015 |
-| **Gestión de clientes** | Administrar la información de los clientes del hotel. | Registro de clientes, consulta de clientes, actualización de datos y validación de documento único. | Nombre, documento, teléfono, correo electrónico y datos de búsqueda. | Cliente registrado, cliente actualizado, listado de clientes o mensaje de validación. | RF-001, RF-002 |
-| **Gestión de habitaciones** | Mantener actualizado el inventario de habitaciones del hotel. | Registro de habitaciones, actualización de datos, consulta de habitaciones y cambio de estado. | Número de habitación, tipo, capacidad, precio por noche y estado. | Habitación registrada, habitación actualizada, listado de habitaciones o estado actualizado. | RF-003 |
-| **Consulta de disponibilidad** | Verificar qué habitaciones pueden reservarse en un rango de fechas. | Búsqueda por fecha de entrada y salida, validación de disponibilidad y exclusión de habitaciones ocupadas, reservadas o en mantenimiento. | Fecha de entrada, fecha de salida, tipo de habitación y número de huéspedes. | Listado de habitaciones disponibles o mensaje de no disponibilidad. | RF-004, RF-006 |
-| **Gestión de reservas** | Administrar el proceso principal de creación y seguimiento de reservas hoteleras. | Creación de reservas, asignación de cliente y habitación, validación de fechas, cambio de estado, cancelación y finalización de reservas. | Cliente, habitación, fecha de entrada, fecha de salida, número de huéspedes y estado de la reserva. | Reserva creada, reserva actualizada, reserva cancelada, reserva finalizada o mensaje de error. | RF-005, RF-006, RF-007, RF-008, RF-013 |
-| **Gestión de servicios adicionales** | Asociar servicios complementarios a una reserva. | Consulta de servicios disponibles, selección de servicios, asociación de servicios a la reserva y actualización del valor total. | Reserva seleccionada, servicio adicional, cantidad o selección del servicio. | Servicios asociados, resumen actualizado de la reserva y nuevo valor total. | RF-010 |
-| **Cálculo de valor total** | Calcular automáticamente el costo final de la estadía. | Cálculo por número de noches, precio de habitación, servicios adicionales y actualización del total al modificar datos. | Precio por noche, fechas de estadía, número de noches y servicios adicionales. | Subtotal, valor de servicios adicionales y valor total de la reserva. | RF-009, RF-010 |
-| **Gestión de pagos** | Registrar y controlar los pagos realizados por los clientes. | Registro de pagos, selección de método de pago, cálculo de saldo pendiente y actualización del estado del pago. | Reserva, valor pagado, método de pago y fecha del pago. | Pago registrado, estado de pago actualizado, saldo pendiente o comprobante básico. | RF-011 |
-| **Consulta de historial** | Permitir la revisión de reservas anteriores, actuales o canceladas de un cliente. | Búsqueda de cliente, consulta de reservas asociadas, visualización de estados y detalle de reserva. | Nombre o documento del cliente. | Historial de reservas, detalle de reserva y estados asociados. | RF-012 |
-| **Gestión de usuarios** | Administrar los usuarios internos que pueden utilizar el sistema. | Registro de usuarios, asignación de roles, actualización de datos, activación y desactivación de usuarios. | Nombre, correo, contraseña, rol y estado del usuario. | Usuario registrado, usuario actualizado, usuario desactivado o listado de usuarios. | RF-014, RF-015 |
+| Actor | Tipo | Descripción |
+|--------|--------|--------|
+| Administrador | Interno / Principal | Gestiona usuarios, habitaciones y supervisa la operación general del sistema. |
+| Recepcionista | Interno / Principal | Gestiona clientes, reservas, servicios adicionales y pagos. |
+| Cliente | Externo / Principal | Solicita reservas y proporciona información personal para el proceso de alojamiento. |
+| Sistema de Pago | Externo / Secundario | Apoya el registro y control de pagos asociados a las reservas. |
+| Base de Datos MongoDB | Externo / Soporte | Almacena toda la información persistente del sistema. |
+| Sistema de Autenticación | Interno / Soporte | Valida credenciales y controla el acceso de los usuarios. |
+
+---
+
+## Stack Tecnológico
+
+| Componente | Tecnología |
+|------------|------------|
+| Lenguaje | Java 21 |
+| Framework Backend | Spring Boot 3.x |
+| Base de Datos | MongoDB Atlas |
+| Persistencia | Spring Data MongoDB |
+| Gestión de Dependencias | Maven |
+| Arquitectura | Arquitectura por Capas |
+| API | REST |
+| Pruebas | Postman |
+| Control de Versiones | Git y GitHub |
+| Documentación | GitHub Wiki |
+
+---
+
+## Estado Actual del Proyecto
+
+Actualmente el proyecto cuenta con:
+
+- Modelo de dominio implementado.
+- Entidades y enumeraciones definidas.
+- Arquitectura por capas implementada.
+- Repositorios MongoDB funcionales.
+- Servicios de negocio desarrollados.
+- API REST implementada.
+- DTOs para transferencia de datos.
+- Manejo centralizado de excepciones.
+- Integración con MongoDB Atlas.
+- Pruebas mediante Postman.
+- Diagramas UML completos.
+- Documentación técnica y funcional en GitHub Wiki.
+
+---
+
+## Autor
+
+Proyecto académico desarrollado como parte del proceso de análisis, diseño e implementación de software, aplicando buenas prácticas de ingeniería de software, modelado UML y desarrollo backend con Spring Boot y MongoDB.
