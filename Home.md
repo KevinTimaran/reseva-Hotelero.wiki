@@ -1,15 +1,55 @@
-<html><head></head><body><h1>Sistema de Gestión de Reservas Hoteleras — Wiki del Proyecto</h1><p>Bienvenido a la wiki oficial del Sistema de Gestión de Reservas Hoteleras, una plataforma diseñada para optimizar la administración de reservas, habitaciones, clientes y pagos dentro de un establecimiento hotelero.</p><h2>Contenido de la Wiki</h2>
-Página | Descripción
--- | --
-Historias de Usuario | Las 15 HU con criterios de aceptación y prioridad
-Requerimientos Funcionales | Los 15 RF del sistema
-Requerimientos No Funcionales | Los 15 RNF organizados por atributos de calidad
-Diagramas UML | Diagramas de Casos de Uso, Clases, Componentes, Despliegue y Vista de Desarrollo
-Arquitectura del Sistema | Arquitectura por capas y organización del proyecto
-Base de Datos | Modelo de datos y colecciones MongoDB
-API REST | Endpoints y documentación técnica del backend
+# Sistema de Gestión de Reservas Hoteleras — Wiki del Proyecto
 
-<h2>Funcionalidades Principales</h2><ul><li><p>Gestión de usuarios del sistema.</p></li><li><p>Inicio de sesión de administradores y recepcionistas.</p></li><li><p>Registro y administración de clientes.</p></li><li><p>Registro y administración de habitaciones.</p></li><li><p>Consulta de disponibilidad de habitaciones.</p></li><li><p>Creación y gestión de reservas.</p></li><li><p>Actualización y cancelación de reservas.</p></li><li><p>Gestión de servicios adicionales.</p></li><li><p>Registro de pagos.</p></li><li><p>Consulta de historial de reservas.</p></li><li><p>Consulta de reservas activas.</p></li></ul><h2>Arquitectura General</h2><p>El sistema está construido siguiendo una arquitectura por capas:</p><pre><code class="language-text">Controller
+Bienvenido a la wiki oficial del **Sistema de Gestión de Reservas Hoteleras**, una plataforma diseñada para optimizar la administración de reservas, habitaciones, clientes y pagos dentro de un establecimiento hotelero.
+
+---
+
+## Contenido de la Wiki
+
+| Página | Descripción |
+|----------|----------|
+| Historias de Usuario | Las 15 HU con criterios de aceptación y prioridad |
+| Requerimientos Funcionales | Los 15 RF del sistema |
+| Requerimientos No Funcionales | Los 15 RNF organizados por atributos de calidad |
+| Diagramas UML | Diagramas de Casos de Uso, Clases, Componentes, Despliegue y Vista de Desarrollo |
+| Arquitectura del Sistema | Arquitectura por capas y organización del proyecto |
+| Base de Datos | Modelo de datos y colecciones MongoDB |
+| API REST | Endpoints y documentación técnica del backend |
+
+---
+
+## Descripción del Proyecto
+
+El Sistema de Gestión de Reservas Hoteleras es una plataforma web orientada a la administración integral de un hotel, permitiendo gestionar clientes, habitaciones, reservas, servicios adicionales, pagos y usuarios del sistema.
+
+El objetivo principal es centralizar los procesos operativos del hotel, reducir errores administrativos y facilitar el control de la disponibilidad de habitaciones y el seguimiento de las reservas realizadas por los clientes.
+
+El sistema implementa Programación Orientada a Objetos aplicando principios SOLID y una arquitectura por capas para garantizar mantenibilidad, escalabilidad y reutilización del software.
+
+---
+
+## Funcionalidades Principales
+
+- Gestión de usuarios del sistema.
+- Inicio de sesión de administradores y recepcionistas.
+- Registro y administración de clientes.
+- Registro y administración de habitaciones.
+- Consulta de disponibilidad de habitaciones.
+- Creación y gestión de reservas.
+- Actualización y cancelación de reservas.
+- Gestión de servicios adicionales.
+- Registro de pagos.
+- Consulta de historial de reservas.
+- Consulta de reservas activas.
+
+---
+
+## Arquitectura General
+
+El sistema está construido siguiendo una arquitectura por capas:
+
+```text
+Controller
 ↓
 DTO
 ↓
@@ -18,4 +58,49 @@ Service
 Repository
 ↓
 MongoDB Atlas
-</code></pre><p>Esta estructura permite una clara separación de responsabilidades entre la presentación de la API, la lógica de negocio y la persistencia de datos.</p><h2>Estado Actual del Proyecto</h2><p>Actualmente el proyecto cuenta con:</p><ul><li><p>Modelo de dominio implementado.</p></li><li><p>Repositorios MongoDB.</p></li><li><p>Servicios de negocio.</p></li><li><p>API REST.</p></li><li><p>DTOs para transferencia de datos.</p></li><li><p>Manejo centralizado de excepciones.</p></li><li><p>Integración con MongoDB Atlas.</p></li><li><p>Pruebas mediante Postman.</p></li><li><p>Documentación UML completa.</p></li></ul></body></html>
+```
+
+Esta estructura permite una clara separación de responsabilidades entre la presentación de la API, la lógica de negocio y la persistencia de datos.
+
+---
+
+# Actores
+
+## Introducción
+
+Los actores representan las personas, sistemas o componentes que interactúan directa o indirectamente con el Sistema de Gestión de Reservas Hoteleras.
+
+Su identificación permite comprender quién utiliza el sistema, qué responsabilidades tiene cada participante y cómo se relacionan con las diferentes funcionalidades implementadas.
+
+Dentro del proyecto se identifican actores internos, encargados de operar el sistema, y actores externos o de soporte, que intervienen en procesos específicos como el almacenamiento de información o la gestión de pagos.
+
+---
+
+## Actores del Sistema
+
+| Actor | Tipo | Descripción | Responsabilidades principales | Interacción con el sistema |
+| --- | --- | --- | --- | --- |
+| **Administrador** | Interno / Principal | Usuario encargado de la administración general del sistema y de la configuración operativa del hotel. | Gestionar usuarios del sistema, registrar y actualizar habitaciones, controlar roles, supervisar reservas y mantener la información general organizada. | Inicia sesión, administra usuarios, gestiona habitaciones, consulta reservas y realiza configuraciones generales del sistema. |
+| **Recepcionista** | Interno / Principal | Usuario encargado de atender a los clientes y gestionar las reservas desde la operación diaria del hotel. | Registrar clientes, consultar disponibilidad, crear reservas, cambiar estados de reserva, asociar servicios adicionales y registrar pagos. | Inicia sesión, registra clientes, consulta habitaciones disponibles, crea reservas, actualiza estados, registra pagos y consulta reservas activas del día. |
+| **Cliente** | Externo / Principal | Persona que solicita una reserva de habitación en el hotel y proporciona sus datos para quedar registrado en el sistema. | Proporcionar sus datos personales, solicitar disponibilidad, confirmar información de la reserva y realizar pagos según corresponda. | Sus datos son registrados por el recepcionista y quedan asociados a reservas, pagos e historial de estadías. |
+| **Sistema de Pago** | Externo / Secundario | Servicio externo o mecanismo utilizado para validar o registrar los pagos realizados por los clientes. | Apoyar el registro del pago, confirmar el método utilizado y permitir controlar si una reserva está pendiente, parcial o pagada. | Se relaciona con el módulo de pagos para registrar valor pagado, método de pago y estado del pago. |
+| **Base de Datos MongoDB** | Externo / Soporte Técnico | Sistema de almacenamiento encargado de conservar la información del sistema hotelero. | Guardar clientes, habitaciones, reservas, pagos, servicios adicionales y usuarios del sistema. | Recibe, almacena y devuelve información solicitada por la aplicación mediante los repositorios del backend. |
+| **Sistema de Autenticación** | Interno / Soporte | Componente encargado de validar las credenciales de los usuarios que ingresan al sistema. | Verificar correo y contraseña, controlar el acceso según rol y evitar ingresos no autorizados. | Interviene durante el inicio de sesión y permite el acceso a las funciones según el tipo de usuario. |
+
+---
+
+## Estado Actual del Proyecto
+
+Actualmente el proyecto cuenta con:
+
+- Modelo de dominio implementado.
+- Repositorios MongoDB.
+- Servicios de negocio.
+- API REST.
+- DTOs para transferencia de datos.
+- Manejo centralizado de excepciones.
+- Integración con MongoDB Atlas.
+- Pruebas mediante Postman.
+- Documentación UML completa.
+- Arquitectura por capas implementada.
+- Persistencia de datos mediante Spring Data MongoDB.
