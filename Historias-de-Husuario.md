@@ -71,7 +71,13 @@ Cada historia de usuario describe:
 ---
 
 ## HU004 - Consulta de Disponibilidad de Habitaciones
-
+| **Campo** | **Contenido** |
+| --- | --- |
+| **ID** | HU004 |
+| **Título** | Consulta de disponibilidad de habitaciones |
+| **Descripción** | **Como:** Recepcionista **Quiero:** consultar las habitaciones disponibles según una fecha de entrada y una fecha de salida. **Para:** ofrecer al cliente opciones reales de alojamiento y evitar reservas sobre habitaciones no disponibles. |
+| **Criterios de Aceptación** | 1. El sistema debe permitir ingresar una fecha de entrada y una fecha de salida para consultar disponibilidad. 2. El sistema debe validar que la fecha de entrada sea anterior a la fecha de salida. 3. El sistema debe mostrar únicamente las habitaciones disponibles para el rango de fechas seleccionado. 4. El sistema debe excluir habitaciones ocupadas, reservadas o en mantenimiento. 5. El sistema debe mostrar información básica de cada habitación disponible, como número, tipo, capacidad y precio por noche. |
+| **Wireframe** | `!Image` El wireframe debe mostrar una pantalla de consulta con campos para fecha de entrada y fecha de salida, botón de búsqueda y listado de habitaciones disponibles con número, tipo, capacidad, precio y estado. |
 ...
 
 ## HU005 - Creación de Reservas
