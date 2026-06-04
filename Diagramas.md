@@ -1,10 +1,10 @@
-# 5. Arquitectura del Software
+# Arquitectura del Software
 
 La arquitectura del Sistema de Gestión de Reservas Hoteleras se describe mediante diferentes vistas arquitectónicas que permiten representar el sistema desde distintas perspectivas. Estas vistas facilitan la comprensión de la estructura, comportamiento, organización y despliegue de la solución propuesta.
 
 ---
 
-# 5.1 Vista de Contexto
+# 1 Vista de Contexto
 
 La Vista de Contexto permite identificar los actores y sistemas externos que interactúan con el Sistema de Gestión de Reservas Hoteleras. En ella se representan los flujos principales de información entre los usuarios del sistema, la base de datos y los servicios externos utilizados durante la operación del hotel.
 
@@ -12,7 +12,7 @@ La Vista de Contexto permite identificar los actores y sistemas externos que int
 
 ---
 
-# 5.2 Vista Funcional
+# 2 Vista Funcional
 
 La Vista Funcional describe los componentes que conforman el sistema y las relaciones existentes entre ellos. Esta vista muestra la arquitectura por capas implementada, evidenciando la interacción entre la capa de presentación, controladores, servicios, repositorios, base de datos y sistemas externos.
 
@@ -20,7 +20,7 @@ La Vista Funcional describe los componentes que conforman el sistema y las relac
 
 ---
 
-# 5.3 Vista Lógica
+# 3 Vista Lógica
 
 La Vista Lógica representa la estructura conceptual del dominio del problema mediante un diagrama de clases UML. En ella se modelan las entidades principales del sistema, sus atributos, operaciones y relaciones, permitiendo representar las reglas de negocio asociadas a la gestión de reservas hoteleras.
 
@@ -28,7 +28,7 @@ La Vista Lógica representa la estructura conceptual del dominio del problema me
 
 ---
 
-# 5.4 Vista de Desarrollo
+# 4 Vista de Desarrollo
 
 La Vista de Desarrollo muestra la organización lógica del código fuente y la estructura interna del proyecto. Esta vista evidencia la distribución de paquetes, clases, interfaces y dependencias utilizadas para implementar la arquitectura del sistema, facilitando su mantenimiento, escalabilidad y evolución.
 
@@ -36,7 +36,7 @@ La Vista de Desarrollo muestra la organización lógica del código fuente y la 
 
 ---
 
-# 5.5 Vista de Despliegue
+# 5 Vista de Despliegue
 
 La Vista de Despliegue describe la distribución física de los componentes de software dentro de la infraestructura tecnológica donde opera el sistema. Esta vista permite visualizar los nodos de ejecución, los servidores involucrados y los canales de comunicación establecidos entre los distintos elementos que conforman la solución.
 
