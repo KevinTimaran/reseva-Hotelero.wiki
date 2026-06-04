@@ -5,11 +5,15 @@ Vista de Contexto
 
 
 Vista Funcional
-<img width="3108" height="924" alt="Backend SpecAtlas Java + Spring Boot" src="https://github.com/user-attachments/assets/e5121577-a1e3-49d7-82ae-2188de47e20e" />
+<img width="1585" height="504" alt="Captura desde 2026-06-03 22-30-24" src="https://github.com/user-attachments/assets/1e0bd046-ab81-4595-ad6e-d4ef60b050bc" />
+
+
 
 
 Vista de Lógica
-<img width="2177" height="1399" alt="Diagrama de Clases" src="https://github.com/user-attachments/assets/b94922b1-d4ad-4884-890c-fd8683cc82b2" />
+<img width="1112" height="712" alt="Captura desde 2026-06-03 22-29-33" src="https://github.com/user-attachments/assets/b79fba7b-f50e-4410-9e3a-dd6cf1f2acb7" />
+
+
 
 
 
